@@ -56,6 +56,7 @@ Add `-f json` after the `-` for JSON. The image runs on amd64 and arm64.
 | Authentication | `securitySchemes` and `security` |
 | JSON body | `requestBody` with a schema inferred from the example |
 | Form-data body | `multipart/form-data` schema |
+| URL-encoded body | `application/x-www-form-urlencoded` schema (enabled fields only; values omitted) |
 
 ### Authentication
 

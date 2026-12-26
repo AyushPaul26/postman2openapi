@@ -315,6 +315,18 @@ class PostmanToOpenAPIConverter:
             request_body["content"]["multipart/form-data"] = {
                 "schema": self._process_form_data(body_data.get("formdata", []))
             }
+        elif mode == "urlencoded":
+            properties = {
+                item["key"]: {
+                    "type": "string",
+                    "description": self._description(item),
+                }
+                for item in body_data.get("urlencoded", [])
+                if item.get("key") and not item.get("disabled")
+            }
+            request_body["content"]["application/x-www-form-urlencoded"] = {
+                "schema": {"type": "object", "properties": properties}
+            }
             
         return request_body
     
